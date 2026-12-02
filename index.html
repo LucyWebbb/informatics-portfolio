@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All About Lucy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Include p5.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+
+    <!-- Shared stylesheet -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <div class="card card-intro">
+      <h1>Welcome to my Webpage</h1>
+      <p>My name is Lucy. I am a student and I am in a lab.</p>
+      <p>Check out my projects on my <a href="mywork.html">My Work page</a>.</p>
+    </div>
+
+    <div class="card card-pets">
+      <h3>I love Dogs!</h3>
+      <img 
+        src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=500&q=80" 
+        alt="Cute dog lying on the grass" 
+        width="300"
+      >
+    </div>
+
+    <!-- Generative Art Sketch Card -->
+    <div class="card card-sketch">
+      <div id="sketch-holder"></div>
+    </div>
+
+    <div class="card card-education">
+      <h2>My Education</h2>
+      <h3>Undergraduate</h3>
+      <p>I am a current undergrad at Indiana University!</p>
+      
+      <h3>Graduate</h3>
+      <ul>
+        <li>I plan to get my graduate degree after my 4 years at IU!</li>
+      </ul>
+    </div>
+
+    <div class="card card-websites">
+      <h2>My Top 3 Websites</h2>
+      <ol>
+        <li><a href="https://thehackernews.com/" target="_blank">The Hacker News</a>: Great for the latest cybersecurity news and threat reports.</li>
+        <li><a href="https://www.bleepingcomputer.com/" target="_blank">BleepingComputer</a>: Excellent source for information on security bugs, malware, and tech support.</li>
+        <li><a href="https://krebsonsecurity.com/" target="_blank">Krebs on Security</a>: An in-depth blog covering cybercrime, data breaches, and digital security research.</li>
+      </ol>
+    </div>
+
+    <div class="card card-funfact">
+      <details>
+        <summary>Fun Fact about me ✨</summary>
+        <p>My major is cybersecurity and global policy!</p>
+      </details>
+    </div>
+
+    <!-- p5.js Sketch Script -->
+    <script>
+      // --- PALETTE CONFIGURATION ---
+      const palette = [
+        '#0d0f12', // Background Dark
+        '#2a2f3a', // Grid Lines
+        '#ff2a6d', // Accent Neon Red/Pink
+        '#05d9e8', // Accent Cyan
+        '#7b2cbf', // Deep Purple
+        '#f706cf', // Magenta
+        '#f1f6f8'  // Off-White Highlights
+      ];
+
+      const COLS = 50;
+      const ROWS = 50;
+      let time = 0;
+
+      function setup() {
+        let size = min(500, windowWidth * 0.8);
+        let canvas = createCanvas(size, size);
+        canvas.parent('sketch-holder');
+        rectMode(CENTER);
+        ellipseMode(CENTER);
+        angleMode(DEGREES);
+      }
+
+      function draw() {
+        background(palette[0]);
+
+        let tileSize = width / COLS;
+        time += 0.008;
+
+        // 1. Graph Grid Lines
+        stroke(palette[1]);
+        strokeWeight(0.5);
+        for (let i = 0; i <= COLS; i++) {
+          line(i * tileSize, 0, i * tileSize, height);
+          line(0, i * tileSize, width, i * tileSize);
+        }
+
+        // 2. 50x50 Tile Grid
+        for (let x = 0; x < COLS; x++) {
+          for (let y = 0; y < ROWS; y++) {
+            let posX = x * tileSize + tileSize / 2;
+            let posY = y * tileSize + tileSize / 2;
+
+            let nScale = noise(x * 0.08, y * 0.08, time);
+            let nRot = noise(x * 0.05 + 100, y * 0.05 + 100, time * 1.2);
+            let nColor = noise(x * 0.03 + 200, y * 0.03 + 200, time * 0.5);
+
+            push();
+            translate(posX, posY);
+            rotate(nRot * 360);
+
+            // Circle
+            let circleDiameter = tileSize * map(nScale, 0, 1, 0.2, 1.1);
+            let circleColor = lerpColor(color(palette[2]), color(palette[3]), nColor);
+            
+            stroke(circleColor);
+            strokeWeight(map(nScale, 0, 1, 0.5, 2));
+            fill(palette[4] + '33');
+            ellipse(0, 0, circleDiameter);
+
+            // Rectangle inside circle
+            let maxRectDim = circleDiameter / sqrt(2);
+            let rectW = maxRectDim * map(noise(x * 0.1, y * 0.1, time * 2), 0, 1, 0.3, 1.0);
+            let rectH = maxRectDim * map(noise(y * 0.1, x * 0.1, time * 2), 0, 1, 0.3, 1.0);
+            let rectColor = lerpColor(color(palette[5]), color(palette[6]), nScale);
+
+            stroke(rectColor);
+            strokeWeight(map(nRot, 0, 1, 0.5, 1.8));
+            fill(palette[0]);
+            rect(0, 0, rectW, rectH);
+
+            pop();
+          }
+        }
+
+        applyGrainTexture();
+      }
+
+      function applyGrainTexture() {
+        loadPixels();
+        for (let i = 0; i < pixels.length; i += 16) {
+          let grain = (Math.random() - 0.5) * 25;
+          pixels[i] = constrain(pixels[i] + grain, 0, 255);
+          pixels[i+1] = constrain(pixels[i+1] + grain, 0, 255);
+          pixels[i+2] = constrain(pixels[i+2] + grain, 0, 255);
+        }
+        updatePixels();
+      }
+
+      function windowResized() {
+        let size = min(500, windowWidth * 0.8);
+        resizeCanvas(size, size);
+      }
+    </script>
+  </body>
+</html>
