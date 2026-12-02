@@ -1,0 +1,197 @@
+html {
+  background: linear-gradient(135deg, hsl(348, 70%, 96%), hsl(330, 60%, 93%));
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #4a3e3d;
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 40px 35px;
+  background: linear-gradient(165deg, hsl(0, 0%, 100%) 0%, hsl(345, 100%, 99%) 100%);
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(186, 114, 131, 0.15);
+  border: 1px solid hsl(348, 60%, 92%);
+}
+
+.card {
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 25px;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-intro {
+  background: linear-gradient(135deg, hsl(345, 80%, 97%), hsl(335, 75%, 94%));
+  border-color: hsl(345, 60%, 90%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 15px rgba(186, 114, 131, 0.08);
+}
+
+.card-pets {
+  background: linear-gradient(135deg, hsl(325, 70%, 97%), hsl(315, 60%, 94%));
+  border-color: hsl(325, 50%, 89%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 15px rgba(186, 114, 131, 0.08);
+}
+
+.card-sketch {
+  background: linear-gradient(135deg, hsl(260, 50%, 97%), hsl(250, 40%, 94%));
+  border-color: hsl(260, 40%, 89%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 15px rgba(186, 114, 131, 0.08);
+  text-align: center;
+}
+
+.card-education {
+  background: linear-gradient(135deg, hsl(355, 75%, 97%), hsl(345, 65%, 94%));
+  border-color: hsl(355, 55%, 90%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 15px rgba(186, 114, 131, 0.08);
+}
+
+.card-websites {
+  background: linear-gradient(135deg, hsl(10, 80%, 97%), hsl(350, 70%, 94%));
+  border-color: hsl(10, 55%, 90%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 15px rgba(186, 114, 131, 0.08);
+}
+
+.card-funfact {
+  background: linear-gradient(135deg, hsl(330, 85%, 97%), hsl(320, 70%, 93%));
+  border-color: hsl(330, 60%, 89%);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: hsl(346, 40%, 39%);
+  letter-spacing: -0.5px;
+  margin-top: 0;
+  margin-bottom: 15px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, hsl(346, 40%, 65%), hsl(320, 50%, 80%));
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: hsl(346, 43%, 26%);
+  margin-top: 10px;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: hsl(346, 30%, 50%);
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+p {
+  line-height: 1.7;
+  font-weight: 300;
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+img {
+  border-radius: 16px;
+  display: block;
+  margin: 15px 0 5px 0;
+  box-shadow: 0 8px 20px rgba(138, 59, 78, 0.15);
+  border: 4px solid #ffffff;
+  transition: transform 0.3s ease;
+}
+
+img:hover {
+  transform: scale(1.02);
+}
+
+a {
+  color: hsl(346, 40%, 39%);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed hsl(346, 35%, 73%);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: hsl(346, 48%, 25%);
+  border-bottom-style: solid;
+  background-color: hsl(345, 80%, 96%);
+}
+
+ol, ul {
+  background: rgba(255, 255, 255, 0.65);
+  padding: 18px 20px 18px 40px;
+  border-radius: 12px;
+  border: 1px solid hsl(345, 40%, 91%);
+  margin: 10px 0 0 0;
+}
+
+ol {
+  list-style-type: decimal;
+}
+
+ul {
+  list-style-type: square;
+}
+
+li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+li::marker {
+  color: hsl(346, 30%, 55%);
+}
+
+details {
+  border-radius: 12px;
+}
+
+summary {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: hsl(346, 46%, 31%);
+  cursor: pointer;
+  user-select: none;
+}
+
+details p {
+  margin-top: 10px;
+  color: #594346;
+  font-size: 0.95rem;
+}
+
+#sketch-holder {
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#sketch-holder canvas {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
